@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login • Atlas Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .discord-login {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 20px;
+            margin-top: 25px;
+            background: #5865F2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .discord-login:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+        }
+
+        .discord-icon {
+            font-size: 22px;
+        }
+
+        .login-description {
+            text-align: center;
+            opacity: .7;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            <img
+                src="{{ url_for('static', filename='atlas.jpeg') }}"
+                alt="Atlas Bot"
+            >
+        </div>
+
+        <p class="eyebrow">WELCOME BACK</p>
+
+        <h1>Atlas<span class="brand-light">Bot</span></h1>
+
+        <p>Dashboard Management System</p>
+
+        <a href="{{ url_for('login') }}" class="discord-login">
+            <span class="discord-icon">◉</span>
+            Login with Discord
+        </a>
+
+        <div class="login-description">
+            Masuk menggunakan akun Discord untuk melanjutkan.
+        </div>
+
+        <footer>
+            ATLAS BOT DASHBOARD • BUILD 0.3.0
+        </footer>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Bot • Pengguna</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark small">
+        <img src="{{ url_for('static', filename='atlas.jpeg') }}" alt="Atlas Bot">
+      </span>
+      <span>Atlas<span class="brand-light">Bot</span></span>
+    </a>
+
+    <div class="side-label">MENU UTAMA</div>
+
+    <a class="nav-item" href="{{ url_for('dashboard') }}">
+      <span>▦</span> Overview
+    </a>
+
+    <a class="nav-item" href="{{ url_for('servers') }}">
+      <span>◉</span> Server
+    </a>
+
+    <a class="nav-item active" href="{{ url_for('users') }}">
+      <span>♙</span> Pengguna
+    </a>
+
+    <a class="nav-item" href="{{ url_for('usage') }}">
+      <span>✧</span> AI Usage
+    </a>
+
+    <div class="side-label second">PREFERENSI</div>
+
+    <a class="nav-item disabled" href="#" title="Segera hadir">
+      <span>⚙</span> Pengaturan
+    </a>
+
+    <div class="sidebar-bottom">
+
+      <div class="admin-chip">
+        <div class="avatar">AD</div>
+        <div>
+          <b>{{ session.get('discord_user', {}).get('global_name') or session.get('discord_user', {}).get('username', 'Pengguna') }}</b>
+          <small>Atlas Bot Panel</small>
+        </div>
+      </div>
+
+      <form action="{{ url_for('logout') }}" method="post">
+        <button class="logout" type="submit">Keluar ↗</button>
+      </form>
+
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">WORKSPACE / USERS</p>
+        <h1>Pengguna</h1>
+      </div>
+
+      <div class="top-right">
+        <span class="status-dot"></span>
+        <span>Panel aktif</span>
+        <span class="top-avatar">A</span>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">USER MANAGEMENT</p>
+        <h2>Data Pengguna</h2>
+        <p>Pantau aktivitas pengguna yang berinteraksi dengan Atlas Bot.</p>
+      </div>
+
+      <div class="welcome-orb">
+        <img src="{{ url_for('static', filename='atlas.jpeg') }}" alt="Atlas Bot">
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <h3>Ringkasan pengguna</h3>
+        <p>Statistik interaksi pengguna dengan AI.</p>
+      </div>
+
+      <span class="tag">USER ANALYTICS</span>
+    </div>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Total pengguna tercatat</span>
+          <span class="stat-icon">♙</span>
+        </div>
+        <strong>{{ users|length }}</strong>
+        <small>Pengguna unik per server</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Total pesan AI</span>
+          <span class="stat-icon">↗</span>
+        </div>
+        <strong>{{ users|sum(attribute='messages') }}</strong>
+        <small>Pesan berhasil diproses</small>
+      </article>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <div>
+          <h3>Daftar pengguna</h3>
+          <p>Informasi aktivitas pengguna Discord.</p>
+        </div>
+
+        <span class="tag">{{ users|length }} pengguna</span>
+      </div>
+
+      {% if users %}
+
+      <div style="overflow-x:auto;">
+
+        <table style="width:100%; border-collapse:collapse; text-align:left;">
+
+          <thead>
+            <tr>
+              <th style="padding:14px;">Pengguna</th>
+              <th style="padding:14px;">Server</th>
+              <th style="padding:14px;">Pesan AI</th>
+              <th style="padding:14px;">Aktivitas terakhir</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {% for user in users %}
+
+            <tr>
+              <td style="padding:14px;">
+                <strong>
+                  {{ user.display_name or user.username or "Unknown" }}
+                </strong>
+                <br>
+                <small>@{{ user.username or "unknown" }}</small>
+              </td>
+
+              <td style="padding:14px;">
+                {{ user.guild_name or "Unknown" }}
+              </td>
+
+              <td style="padding:14px;">
+                <strong>{{ user.messages or 0 }}</strong>
+              </td>
+
+              <td style="padding:14px;">
+                {% if user.last_active %}
+                  {{ user.last_active[:16].replace("T", " ") }}
+                {% else %}
+                  Belum tersedia
+                {% endif %}
+              </td>
+            </tr>
+
+            {% endfor %}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      {% else %}
+
+      <div class="notice">
+        <strong>Belum ada data pengguna.</strong>
+        <p>Data akan muncul setelah bot mengirim statistik interaksi pengguna.</p>
+      </div>
+
+      {% endif %}
+
+    </section>
+
+    <footer>
+      ATLAS BOT DASHBOARD <span>•</span> BUILD 0.3.0
+    </footer>
+
+  </main>
+
+</div>
+</body>
+</html>
